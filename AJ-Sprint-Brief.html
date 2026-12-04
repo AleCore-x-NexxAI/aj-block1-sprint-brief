@@ -1,0 +1,331 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>AJ Sprint Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a meeting brief shared with a contractor, calm and exact
+   IDEA a field guide: each ask shown in the place in the product where it lives
+   PICTURE the product journey strip with each ask pinned to its stage, then one product mockup per ask
+   COLOUR AleCore navy and blue on white, bronze marks what AJ fills in
+   TYPE Space Grotesk + Inter (matches the Academium tools)
+   LAYOUT laptop: hero with timeline, journey strip full width, then one section per ask with text left and mockup right; phone: stacked, mockup under text */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0B1628);--panel:light-dark(#F4F6FB,#12223B);--ink:light-dark(#10233F,#E6ECF5);--body:light-dark(#1F2430,#D3DBE8);--soft:light-dark(#565575,#A9B4C7);--line:light-dark(#E2E6EC,#22324D);--blue:#1D85C6;--deep:light-dark(#145EA5,#6FB6E6);--tint:light-dark(#EAF3FA,#16314F);--bronze:#C4965A;--btint:light-dark(#F7F0E3,#2A2316);--bink:light-dark(#8A6630,#E2BE86);--navy:#10233F;--navy2:#16325A;--scr:light-dark(#FFFFFF,#0F1D33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--body);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;color:var(--ink);margin:0;letter-spacing:-.01em}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:7%;top:-40%;width:5%;height:200%;background:var(--blue);transform:skewX(24deg);opacity:.65}
+.hero .wrap{position:relative;z-index:1}
+.kick{color:#9FC3E6;font-size:14px;font-weight:600}
+.hero h1{color:#fff;font-size:clamp(32px,4.6vw,50px);line-height:1.05;max-width:20ch;margin-top:6px}
+.hero p{color:#D5DEEC;max-width:66ch;margin:12px 0 0}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px;margin-top:20px}
+.tst{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+.tst b{color:#fff;font-family:'Space Grotesk',sans-serif}
+.tst span{display:block;color:#C9D6EA;font-size:14px;margin-top:2px}
+.time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;position:relative}
+.time::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:rgba(255,255,255,.25)}
+.tp{position:relative;padding-top:24px;font-size:13px;color:#C9D6EA;padding-right:8px}
+.tp::before{content:"";position:absolute;top:1px;left:0;width:16px;height:16px;border-radius:50%;background:var(--navy);border:2px solid rgba(255,255,255,.5)}
+.tp.now::before{background:var(--blue);border-color:var(--blue)}
+.tp.tdue::before{border-color:var(--bronze);background:var(--bronze)}
+.tp b{display:block;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:14px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.nav a:hover{border-color:var(--blue)}
+.nav a i{font-style:normal;color:var(--bink);margin-right:5px}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15}
+.lead{color:var(--soft);margin:8px 0 0;max-width:70ch}
+.journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:18px}
+.js{background:var(--panel);border:1px solid var(--line);padding:14px;position:relative}
+.js+.js{border-left:0}
+.js:first-child{border-radius:14px 0 0 14px}.js:last-child{border-radius:0 14px 14px 0}
+.js:not(:last-child)::after{content:"";position:absolute;right:-9px;top:28px;width:16px;height:16px;background:var(--panel);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg);z-index:1}
+.js .who{font-size:12px;font-weight:600;color:var(--deep)}
+.js h3{font-size:16px;margin:2px 0 6px}
+.js p{margin:0;font-size:13.5px;color:var(--soft)}
+.pins{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pin{text-decoration:none;font-size:12px;font-weight:700;color:#fff;background:var(--bronze);border-radius:7px;padding:2px 8px}
+.js.yours{background:var(--tint)}
+.ask{border-top:1px solid var(--line)}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);align-items:start}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--bronze);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;margin-bottom:10px}
+.due{display:inline-block;margin-left:8px;font-size:13px;font-weight:600;color:var(--bink);background:var(--btint);border-radius:999px;padding:2px 10px;vertical-align:middle}
+.blk{background:var(--bronze);color:#fff}
+.ask h2{margin-bottom:6px}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin-top:14px;font-size:15px}
+.dl dt{font-size:13px;font-weight:600;color:var(--soft);padding-top:2px;white-space:nowrap}
+.dl dd{margin:0}
+.need{grid-column:1/-1;background:var(--btint);border-left:3px solid var(--bronze);border-radius:10px;padding:12px 14px;margin-top:4px}
+.need b{color:var(--ink)}
+.pg{font-size:13px;color:var(--soft)}
+.mock{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--scr);box-shadow:0 1px 2px rgba(16,35,63,.06)}
+.mbar{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;font-size:13px;flex-wrap:wrap}
+.mbar b{font-family:'Space Grotesk',sans-serif;font-size:14px}
+.mbar span{color:#BFD0E6}
+.mbody{padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.mcap{font-size:13px;color:var(--soft);padding:8px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.card .t{font-weight:600;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.sig{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--tint);color:var(--deep)}
+.lv{font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap;display:inline-block}
+.l0{background:var(--panel);color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}.l1{background:#E3EDF7;color:#145EA5}.l2{background:#C9DEF1;color:#10233F}.l3{background:#7FB3DD;color:#fff}.l4{background:#145EA5;color:#fff}
+.lx{background:repeating-linear-gradient(135deg,var(--panel) 0 5px,transparent 5px 10px);color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.fill{border:2px dashed var(--bronze);background:var(--btint);color:var(--bink);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
+.q{font-style:italic;color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.scroll{overflow-x:auto}
+table.g{border-collapse:collapse;width:100%;font-size:13px}
+table.g th{font-weight:600;color:var(--soft);text-align:center;padding:6px 4px;white-space:nowrap}
+table.g th:first-child,table.g td:first-child{text-align:left;padding-left:0}
+table.g td{text-align:center;padding:4px;border-top:1px solid var(--line)}
+.qm{display:inline-grid;place-items:center;width:28px;height:22px;border-radius:6px;border:2px dashed var(--bronze);color:var(--bink);font-weight:700}
+.ladder{display:flex;flex-direction:column;gap:6px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center}
+.flow{display:flex;flex-direction:column;gap:8px}
+.step{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+.step i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);font-weight:700;font-size:13px}
+.coach{background:var(--btint);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.saved{font-size:12px;color:var(--soft)}
+.spectrum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sp{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px}
+.sp .r{margin-top:8px}
+.readers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.rd{border:1px solid var(--line);border-radius:10px;padding:12px 8px;font-size:13.5px}
+.rd b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--ink);font-size:18px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cmp div{border-radius:10px;padding:10px;font-size:13.5px;background:var(--panel)}
+.reply{background:var(--panel)}
+.reply ol{margin:12px 0 0;padding-left:20px;max-width:70ch}
+.reply li{margin-bottom:6px}
+.small{font-size:13px;color:var(--soft)}
+@media(max-width:980px){.ask .wrap{grid-template-columns:1fr}.journey{grid-template-columns:1fr}.js,.js:first-child,.js:last-child{border-radius:0}.js:first-child{border-radius:14px 14px 0 0}.js:last-child{border-radius:0 0 14px 14px}.js+.js{border-left:1px solid var(--line);border-top:0}.js:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-9px;transform:rotate(135deg)}}
+@media(max-width:600px){.time{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.time::before{display:none}.spectrum,.readers{grid-template-columns:1fr}.rung{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+
+<header class="band hero"><div class="wrap">
+ <div class="kick">Academium v2 · Closing out Block 1 · For AJ Lupia</div>
+ <h1>Seven asks to finish the method in two weeks</h1>
+ <p>Your Block 1 method is adopted and written into the engine specs: the five signals, the yes/no questions, the levels, the depth score and the framework checks. Your 15 examples are the first test set the engine must pass. This brief shows the last pieces, each in the place in the product where it will live.</p>
+ <div class="tests">
+  <div class="tst"><b>Done means 1: an engineer can build it alone</b><span>Every level described, every borderline case ruled, and it fits how Academium already works.</span></div>
+  <div class="tst"><b>Done means 2: we can show it scores like a person</b><span>A plan to compare the AI with trained human readers.</span></div>
+ </div>
+</div></header>
+
+<nav class="nav" aria-label="Asks"><div class="wrap">
+ <a href="#journey">Where it fits</a><a href="#a1"><i>1</i>Level definitions</a><a href="#a2"><i>2</i>Signals and objectives</a><a href="#a3"><i>3</i>Framework labels</a><a href="#a4"><i>4</i>Too little to judge</a><a href="#a5"><i>5</i>Revised answers</a><a href="#a6"><i>6</i>Across decisions</a><a href="#a7"><i>7</i>Agreement plan</a>
+</div></nav>
+
+<section class="band" id="journey"><div class="wrap">
+ <h2>Where your method sits in Academium</h2>
+ <p class="lead">A case moves through five stages. Your questions run in the middle one, after every decision. Each ask below is pinned to the stage it affects.</p>
+ <div class="journey">
+  <div class="js"><div class="who">Professor</div><h3>Builds the case</h3><p>Writes what they're teaching. Picks 3 or 4 objectives and up to 3 frameworks. Academium drafts the rest.</p><div class="pins"><a class="pin" href="#a2">2</a><a class="pin" href="#a3">3</a></div></div>
+  <div class="js"><div class="who">Student</div><h3>Plays the decisions</h3><p>4 to 10 decisions. A thin answer gets one nudge to add more. The world reacts to each choice.</p><div class="pins"><a class="pin" href="#a4">4</a><a class="pin" href="#a5">5</a></div></div>
+  <div class="js yours"><div class="who">Your method</div><h3>Reads each answer</h3><p>Right after each decision: yes/no questions, a checked quote per yes, code sets levels and depth.</p><div class="pins"><a class="pin" href="#a1">1</a><a class="pin" href="#a3">3</a><a class="pin" href="#a7">7</a></div></div>
+  <div class="js"><div class="who">Professor</div><h3>Reads the dashboards</h3><p>Class view, one student's page, the semester. Everything traces back to the student's own words.</p><div class="pins"><a class="pin" href="#a1">1</a><a class="pin" href="#a2">2</a><a class="pin" href="#a6">6</a></div></div>
+  <div class="js"><div class="who">School</div><h3>Reports on goals</h3><p>Later version: program-level evidence for accreditation, built on the same readings.</p><div class="pins"><a class="pin" href="#a7">7</a></div></div>
+ </div>
+ <p class="small" style="margin-top:10px">Screens in this brief are design mockups using the sample case Andes Foods, a snack maker squeezed by its packaging supplier.</p>
+</div></section>
+
+<section class="band ask" id="a1"><div class="wrap">
+ <div>
+  <span class="num">1</span><span class="due blk">Due Sun Dec 6</span>
+  <h2>Definitions for levels 1 to 4</h2>
+  <dl class="dl">
+   <dt>Now</dt><dd>Your scale has five names. Only level 0, Not shown, has a definition. <span class="pg">Your doc, page 3, Signal Levels table.</span></dd>
+   <dt>Why</dt><dd>These words sit next to every level a professor sees. Students never see numbers or level names, only plain description words built from them.</dd>
+   <dt>Example</dt><dd>Described might read: "The student explains the idea in their own words but does not tie it to this decision or to a fact of the case." Your wording, not ours.</dd>
+   <dd class="need"><b>What we need:</b> one or two sentences for Mentioned, Described, Connected and Anchored, in the style of your Not shown definition, general enough for all five signals. Please include your ruling on example 3 (page 18): does "cut back on staff hours" count as saying what the action involves?</dd>
+  </dl>
+ </div>
+ <figure class="mock" style="margin:0">
+  <div class="mbar"><b>Professor · One student</b><span>Andes Foods · decision 3</span></div>
+  <div class="mbody">
+   <div class="ladder">
+    <div class="rung"><span class="lv l0">0 Not shown</span><span class="small">The signal's central idea is not visible in the student's words.</span></div>
+    <div class="rung"><span class="lv l1">1 Mentioned</span><span class="fill">Your definition</span></div>
+    <div class="rung"><span class="lv l2">2 Described</span><span class="fill">Your definition</span></div>
+    <div class="rung"><span class="lv l3">3 Connected</span><span class="fill">Your definition</span></div>
+    <div class="rung"><span class="lv l4">4 Anchored</span><span class="fill">Your definition</span></div>
+   </div>
+   <div class="card"><div class="row"><span class="t">Tradeoff</span><span class="lv l3">3 Connected</span></div><div class="small" style="margin-top:4px">Your level 3 definition appears here, with the quote: <span class="q">"but we lose the option to switch if quality drops"</span></div></div>
+  </div>
+  <figcaption class="mcap">Each level a professor sees carries its definition and the student's quote.</figcaption>
+ </figure>
+</div></section>
+
+<section class="band ask" id="a2"><div class="wrap">
+ <div>
+  <span class="num">2</span><span class="due blk">Due Sun Dec 6</span>
+  <h2>How your signals connect to the professor's objectives</h2>
+  <dl class="dl">
+   <dt>Now</dt><dd>Every case is built on the professor's own objectives, such as "weigh price against dependence on one supplier". Your method scores five fixed signals. Nothing links the two. <span class="pg">Not covered in your doc.</span></dd>
+   <dt>Why</dt><dd>Without a link, a dashboard can say "Tradeoff: Connected" but can't answer the professor's real question: how did my students do on my objective?</dd>
+   <dt>Our idea</dt><dd>When the case is built, each objective is tagged with the one or two signals it draws on. The objective's result is read off those signals. Objectives about using a tool (break-even, SWOT) are read through the framework checks instead.</dd>
+   <dd class="need"><b>What we need:</b> your view. Does tagging objectives to signals hold up? How should two signals combine into one objective level (the lower, an average, something else)? Are there objectives your signals can't cover?</dd>
+  </dl>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:12px">
+  <figure class="mock" style="margin:0">
+   <div class="mbar"><b>Professor · Building a case</b><span>Step 2 of 3 · Direction</span></div>
+   <div class="mbody">
+    <div class="card"><div class="t">O1 Weigh price against dependence on one supplier</div><div class="chips"><span class="sig">Tradeoff</span><span class="sig">Justification</span></div></div>
+    <div class="card"><div class="t">O2 Use numbers to compare options</div><div class="chips"><span class="sig">Justification</span><span class="sig">Intent</span></div></div>
+    <div class="card"><div class="t">O3 Think through who is affected</div><div class="chips"><span class="sig">Stakeholder</span><span class="sig">Ethical</span></div></div>
+   </div>
+   <figcaption class="mcap">Academium suggests the tags; the professor can change them.</figcaption>
+  </figure>
+  <figure class="mock" style="margin:0">
+   <div class="mbar"><b>Professor · Class view</b><span>Decision 3 · 28 students</span></div>
+   <div class="mbody">
+    <div class="row"><span class="t" style="color:var(--ink);font-weight:600">O1 Price vs dependence</span><span><span class="lv l3">Connected</span> <span class="qm">?</span></span></div>
+    <div class="small">Read off Tradeoff 3 and Justification 4 for this student. Which rule combines them is your call.</div>
+    <div class="row"><span>O3 Who is affected</span><span class="lv l2">Described</span></div>
+   </div>
+   <figcaption class="mcap">The professor sees their own objectives, with your signals underneath as the reason.</figcaption>
+  </figure>
+ </div>
+</div></section>
+
+<section class="band ask" id="a3"><div class="wrap">
+ <div>
+  <span class="num">3</span><span class="due blk">Due Sun Dec 6</span>
+  <h2>Framework labels, plus a few examples</h2>
+  <dl class="dl">
+   <dt>Now</dt><dd>In your Framework Labels table, Named takes priority over the part counts. <span class="pg">Your doc, page 16, last row.</span> Student A names Porter's Five Forces and analyzes nothing. Student B names it and works through three forces. Both show only "Named", so B's work disappears.</dd>
+   <dt>How parts work</dt><dd>For any framework the professor picks, Academium drafts its parts when the case is built, usually 2 to 6 (the Porter list on the right has 4). The professor can edit them, and every student is read against the same list, as your page 17 asks.</dd>
+   <dt>Our idea</dt><dd>Keep two facts per framework: named (yes or no) and parts used (for example 3 of 4). A name alone never counts as using the framework.</dd>
+   <dd class="need"><b>What we need:</b> your OK on the split, or your reasons against it. And 4 to 6 short example answers with a named framework and the expected result for the naming check and each part, like your 15 signal examples.</dd>
+  </dl>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:12px">
+  <figure class="mock" style="margin:0">
+   <div class="mbar"><b>Professor · Building a case</b><span>Framework parts</span></div>
+   <div class="mbody">
+    <div class="card"><div class="t">Porter's Five Forces</div><div class="small">Parts the reading looks for</div><ol class="small" style="margin:6px 0 0;padding-left:18px"><li>Names a supplier or buyer pressure and how strong it is</li><li>Connects a force to the company's profits or options</li><li>Compares at least two forces</li><li>Uses a force to argue for or against an option</li></ol></div>
+   </div>
+  </figure>
+  <figure class="mock" style="margin:0">
+   <div class="mbar"><b>Professor · Class view</b><span>Porter's Five Forces · decision 3</span></div>
+   <div class="mbody">
+    <div class="cmp">
+     <div><b>Student A</b><div class="q" style="margin:4px 0">"Using Porter's Five Forces, we should go ahead."</div><div class="small">Today: Named · Proposed:</div><div style="margin-top:6px"><span class="lv l1">Named · 0 of 4 parts</span></div></div>
+     <div><b>Student B</b><div class="q" style="margin:4px 0">"By Porter, the supplier holds the power here, and buyers will switch if we raise prices..."</div><div class="small">Today: Named · Proposed:</div><div style="margin-top:6px"><span class="lv l3">Named · 3 of 4 parts</span></div></div>
+    </div>
+   </div>
+   <figcaption class="mcap">With the split, the professor sees real use, not just the name.</figcaption>
+  </figure>
+ </div>
+</div></section>
+
+<section class="band ask" id="a4"><div class="wrap">
+ <div>
+  <span class="num">4</span><span class="due">Due Thu Dec 17</span>
+  <h2>When an answer is too little to judge</h2>
+  <dl class="dl">
+   <dt>Now</dt><dd>Your scale starts at 0, Not shown. <span class="pg">Your doc, page 3.</span> Academium also has "not enough to tell" for answers too thin to read. It sits outside the scale and never counts against the student.</dd>
+   <dt>Why</dt><dd>A 0 says the reasoning wasn't there. "Not enough to tell" says we couldn't judge. Mixing them up is unfair to the student and skews class counts.</dd>
+   <dd class="need"><b>What we need:</b> a simple rule for when an answer is too thin to score at all, with two or three example answers on each side of the line.</dd>
+  </dl>
+ </div>
+ <figure class="mock" style="margin:0">
+  <div class="mbar"><b>Three answers to the same decision</b><span>Where is the line?</span></div>
+  <div class="mbody">
+   <div class="spectrum">
+    <div class="sp"><span class="q">"idk"</span><div class="r"><span class="lv lx">Not enough to tell</span></div></div>
+    <div class="sp"><span class="q">"I'm not sure, maybe lower prices"</span><div class="r"><span class="qm" style="width:auto;padding:0 8px">0 or not enough?</span></div></div>
+    <div class="sp"><span class="q">"I would lower our prices."</span><div class="r"><span class="lv l3">Intent 3</span></div></div>
+   </div>
+  </div>
+  <figcaption class="mcap">The middle answer is the one we need your rule for.</figcaption>
+ </figure>
+</div></section>
+
+<section class="band ask" id="a5"><div class="wrap">
+ <div>
+  <span class="num">5</span><span class="due">Due Thu Dec 17</span>
+  <h2>Revised answers: only the final one is read</h2>
+  <dl class="dl">
+   <dt>Now</dt><dd>Inside one decision, if an answer is empty, too thin or unclear, a coach card asks once for more. If it goes off-case, a character in the case pushes back once. The student can revise one time. Both versions are saved and the professor sees both; the reading scores only the final one. <span class="pg">Your page 17 says the AI reads "this answer"; revisions aren't mentioned.</span></dd>
+   <dt>Not this</dt><dd>This is not a replay of the whole case, and not the student's "this missed something" flag after the case.</dd>
+   <dd class="need"><b>What we need:</b> a one-line confirmation that scoring only the final version fits your method, or your case for counting the first version too.</dd>
+  </dl>
+ </div>
+ <figure class="mock" style="margin:0">
+  <div class="mbar"><b>Student · Decision 2</b><span>One revision allowed</span></div>
+  <div class="mbody flow">
+   <div class="step"><i>1</i><div><div class="q">"Lower prices."</div><div class="saved">First version, saved</div></div></div>
+   <div class="step"><i>2</i><div class="coach"><b>Add to my answer</b><br>What would that cost Andes Foods, and who would feel it first?</div></div>
+   <div class="step"><i>3</i><div><div class="q">"Lower prices by 5% for two months. We lose margin, so I'd keep our best-selling chips at the old price for our biggest retailer."</div><div class="saved">Final version, saved and scored</div></div></div>
+  </div>
+  <figcaption class="mcap">Your questions run on step 3 only. The professor can open both versions.</figcaption>
+ </figure>
+</div></section>
+
+<section class="band ask" id="a6"><div class="wrap">
+ <div>
+  <span class="num">6</span><span class="due">Due Thu Dec 17</span>
+  <h2>Combining a student's scores across decisions</h2>
+  <dl class="dl">
+   <dt>Now</dt><dd>The engine runs your questions right after each decision and saves the five signal levels for that decision. A five-decision case ends with five rows per student. <span class="pg">Your doc, page 4: depth is per answer only.</span></dd>
+   <dt>Where it shows</dt><dd>The rows are combined in code when the professor opens a student's page, the class view or the semester view. For objectives we already use one rule: the highest level reached on at least two different decisions.</dd>
+   <dt>The snag</dt><dd>A decision about cash flow has no ethical angle, so Ethical scores 0 there and drags the student down even when they did well.</dd>
+   <dd class="need"><b>What we need:</b> your rule for combining signals and depth across decisions (the same as objectives, an average, a trend, or another), and whether a decision can mark a signal "not invited" so it's left out instead of scored 0.</dd>
+  </dl>
+ </div>
+ <figure class="mock" style="margin:0">
+  <div class="mbar"><b>Professor · One student</b><span>Andes Foods · 5 decisions</span></div>
+  <div class="mbody">
+   <div class="scroll"><table class="g">
+    <thead><tr><th>Signal</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>Across the case</th></tr></thead>
+    <tbody>
+     <tr><td>Intent</td><td><span class="lv l3">3</span></td><td><span class="lv l4">4</span></td><td><span class="lv l4">4</span></td><td><span class="lv l3">3</span></td><td><span class="lv l4">4</span></td><td><span class="qm">?</span></td></tr>
+     <tr><td>Justification</td><td><span class="lv l2">2</span></td><td><span class="lv l3">3</span></td><td><span class="lv l4">4</span></td><td><span class="lv l3">3</span></td><td><span class="lv l4">4</span></td><td><span class="qm">?</span></td></tr>
+     <tr><td>Tradeoff</td><td><span class="lv l1">1</span></td><td><span class="lv l2">2</span></td><td><span class="lv l3">3</span></td><td><span class="lv l2">2</span></td><td><span class="lv l3">3</span></td><td><span class="qm">?</span></td></tr>
+     <tr><td>Stakeholder</td><td><span class="lv l0">0</span></td><td><span class="lv l2">2</span></td><td><span class="lv l2">2</span></td><td><span class="lv l3">3</span></td><td><span class="lv l3">3</span></td><td><span class="qm">?</span></td></tr>
+     <tr><td>Ethical</td><td><span class="lv lx" title="not invited?">skip?</span></td><td><span class="lv lx" title="not invited?">skip?</span></td><td><span class="lv l1">1</span></td><td><span class="lv l3">3</span></td><td><span class="lv l2">2</span></td><td><span class="qm">?</span></td></tr>
+     <tr><td><b>Depth</b></td><td>6</td><td>11</td><td>14</td><td>14</td><td>16</td><td><span class="qm">?</span></td></tr>
+    </tbody></table></div>
+  </div>
+  <figcaption class="mcap">Each column comes from your questions. "Skip?" marks a signal the decision may not invite. The question marks are what we need your rule for.</figcaption>
+ </figure>
+</div></section>
+
+<section class="band ask" id="a7"><div class="wrap">
+ <div>
+  <span class="num">7</span><span class="due">Due Thu Dec 17</span>
+  <h2>A plan for the agreement study</h2>
+  <dl class="dl">
+   <dt>Now</dt><dd>No proof yet that the AI scores the way a trained person does. <span class="pg">Not covered in your doc.</span></dd>
+   <dt>Why</dt><dd>Schools and accreditors will ask how we know the readings are accurate. Our floor before readings reach professors: a quadratic weighted kappa of at least .70 on the 0 to 4 scale, within .10 of how well two humans agree with each other.</dd>
+   <dd class="need"><b>What we need:</b> a one-page plan. How many human readers, how they are trained, how many answers, how human-to-human agreement is measured, and what numbers you expect. Running the study can come after December 17.</dd>
+  </dl>
+ </div>
+ <figure class="mock" style="margin:0">
+  <div class="mbar"><b>The study, in one picture</b><span>Example shape, your plan decides</span></div>
+  <div class="mbody">
+   <div class="readers">
+    <div class="rd"><b>Reader A</b>scores 100 answers alone</div>
+    <div class="rd"><b>Reader B</b>scores the same 100 alone</div>
+    <div class="rd"><b>The AI</b>scores the same 100 with your questions</div>
+   </div>
+   <div class="cmp">
+    <div><b>A vs B</b><br>How well two trained people agree. This sets the bar.</div>
+    <div><b>AI vs people</b><br>Must reach kappa .70, within .10 of A vs B.</div>
+   </div>
+  </div>
+  <figcaption class="mcap">Your 15 examples become the training set for the human readers.</figcaption>
+ </figure>
+</div></section>
+
+<footer class="band" style="padding-block:18px;border-top:1px solid var(--line)"><div class="wrap"><p class="small" style="margin:0">AleCore LLC · Academium v2 · Prepared December 4, 2026 · Confidential: shared under your agreement with AleCore.</p></div></footer>
+</body></html>
